@@ -1,0 +1,138 @@
+{
+  "festival": {
+    "name": "FFKT 2026",
+    "subtitle": "野外フェス・デモ",
+    "capacity": 1500
+  },
+  "now": {
+    "venueCount": 991,
+    "trend5min": 4,
+    "peakToday": 1042
+  },
+  "meters": [
+    {
+      "id": "parking",
+      "name": "駐車場",
+      "icon": "🅿",
+      "type": "remaining",
+      "value": 47,
+      "unit": "台",
+      "max": 500,
+      "trend1h": -3,
+      "comment": "第二駐車場 残230台",
+      "lastUpdate": "5分前",
+      "lastUpdateMin": 5,
+      "lastUpdater": "山田",
+      "status": "warn"
+    },
+    {
+      "id": "shuttle",
+      "name": "シャトル",
+      "icon": "🚌",
+      "type": "level",
+      "value": 3,
+      "max": 5,
+      "comment": "次便 11:30 / 11時便ほぼ満",
+      "lastUpdate": "8分前",
+      "lastUpdateMin": 8,
+      "lastUpdater": "佐藤",
+      "status": "normal"
+    },
+    {
+      "id": "stage-a",
+      "name": "ステージA",
+      "icon": "🎵",
+      "type": "level",
+      "value": 4,
+      "max": 5,
+      "comment": "ピーク. ドリンク列伸びる",
+      "lastUpdate": "5分前",
+      "lastUpdateMin": 5,
+      "lastUpdater": "ヨッシー",
+      "status": "warn"
+    },
+    {
+      "id": "stage-b",
+      "name": "ステージB",
+      "icon": "🎵",
+      "type": "level",
+      "value": 1,
+      "max": 5,
+      "comment": "余裕",
+      "lastUpdate": "12分前",
+      "lastUpdateMin": 12,
+      "lastUpdater": "田中",
+      "status": "normal"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "a1",
+      "category": "救護",
+      "title": "Zone B-1で気分悪い参加者",
+      "subtitle": "最寄りスタッフへ手配済",
+      "time": "21:12",
+      "status": "in_progress",
+      "color": "red"
+    },
+    {
+      "id": "a2",
+      "category": "交代希望",
+      "title": "14時から30分休憩したい",
+      "subtitle": "誰か入れる人いますか",
+      "time": "13:45",
+      "status": "open",
+      "color": "amber"
+    },
+    {
+      "id": "a3",
+      "category": "連絡",
+      "title": "ステージAのモニター音量上げて",
+      "subtitle": "PA担当宛",
+      "time": "21:08",
+      "status": "open",
+      "color": "amber"
+    },
+    {
+      "id": "a4",
+      "category": "解決",
+      "title": "トイレC-3の混雑緩和",
+      "subtitle": "22名 → 11名",
+      "time": "21:02",
+      "status": "resolved",
+      "color": "calm"
+    }
+  ],
+  "faq": [
+    {
+      "icon": "🎟",
+      "title": "リストバンドの色",
+      "content": "赤 = スタッフ\n青 = ゲスト\n緑 = 一般"
+    },
+    {
+      "icon": "🚌",
+      "title": "シャトル時刻表",
+      "content": "10:00 / 11:00 / 12:00 / 13:00\n14:00 / 15:00 / 16:00 / 17:00\n最終便 22:00"
+    },
+    {
+      "icon": "🅿",
+      "title": "駐車場ルール",
+      "content": "第一駐車場 = 一般\n第二駐車場 = スタッフ・関係者\n満車時は誘導員に従ってください"
+    },
+    {
+      "icon": "🚭",
+      "title": "喫煙所",
+      "content": "メインゲート横 / フードエリア奥\nそれ以外は禁煙"
+    },
+    {
+      "icon": "🎟",
+      "title": "当日券について",
+      "content": "売り切れ次第終了\n現金のみ ¥6,000\n再入場不可"
+    },
+    {
+      "icon": "🚨",
+      "title": "緊急連絡先",
+      "content": "オーガナイザー: 080-XXXX-XXXX\n救護: 080-XXXX-XXXX\n警備: 080-XXXX-XXXX"
+    }
+  ]
+}

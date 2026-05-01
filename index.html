@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>FES NOW</title>
+  <style>
+    /* =====================================
+       FES NOW v2 — 100点デザイン
+       夜の野外でも眩しすぎず、はっきり読める
+       ===================================== */
+
+    :root {
+      --bg-0: #050807;
+      --bg-1: #0b1110;
+      --bg-2: #131a18;
+      --bg-3: #1c2624;
+      --line: #233030;
+      --line-strong: #344544;
+      --text: #f0f5f4;
+      --text-dim: #8a9794;
+      --text-faint: #4a5957;
+      --mint: #5EFFCB;
+      --mint-glow: rgba(94, 255, 203, 0.35);
+      --mint-soft: rgba(94, 255, 203, 0.10);
+      --amber: #FFB444;
+      --amber-glow: rgba(255, 180, 68, 0.35);
+      --amber-soft: rgba(255, 180, 68, 0.12);
+      --red: #FF5959;
+      --red-glow: rgba(255, 89, 89, 0.4);
+      --red-soft: rgba(255, 89, 89, 0.12);
+      --pink: #FF6BAA;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background: var(--bg-0);
+      background-image:
+        radial-gradient(ellipse at top, rgba(94, 255, 203, 0.08), transparent 60%),
+        radial-gradient(ellipse at bottom, rgba(255, 107, 170, 0.05), transparent 50%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Helvetica Neue", sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: 0.005em;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ===== HEADER ===== */
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px 14px;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+      background: rgba(5, 8, 7, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .header-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .header-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+
+    .header-subtitle {
+      font-size: 11px;
+      color: var(--text-faint);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .header-time {
+      font-family: "SF Mono", "Menlo", "Consolas", monospace;
+      font-size: 22px;
+      color: var(--mint);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 16px var(--mint-glow);
+    }
+
+    /* ===== MAIN ===== */
+    .app-main {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 100px;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fade-in 0.25s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== HERO (NOW画面の主役) ===== */
+    .hero {
+      padding: 32px 24px 40px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at center top, rgba(94, 255, 203, 0.08), transparent 70%);
+    }
+
+    .hero-label {
+      font-size: 13px;
+      color: var(--text-dim);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero-number {
+      font-family: "SF Mono", "Menlo", monospace;
+      font-size: 110px;
+      font-weight: 800;
+      color: var(--mint);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+      text-shadow:
+        0 0 24px var(--mint-glow),
+        0 0 48px rgba(94, 255, 203, 0.2);
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+    }
+
+    .hero-unit {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text);
+      margin-left: 6px;
+      text-shadow: none;
+      letter-spacing: 0;
+    }
+
+    .hero-trend {
+      font-size: 16px;
+      color: var(--text-dim);
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .hero-trend strong {
+      color: var(--mint);
+      font-weight: 800;
+      font-family: "SF Mono", monospace;
+      font-variant-numeric: tabular-nums;
+      margin-left: 6px;
+    }
+
+    .hero-progress-track {
+      height: 10px;
+      background: var(--bg-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0 4px 14px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--mint), var(--amber));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+      box-shadow: 0 0 12px var(--mint-glow);
+    }
+
+    .hero-meta {
+      font-size: 14px;
+      color: var(--text-dim);
+      margin-bottom: 28px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-pct {
+      color: var(--text);
+      font-weight: 800;
+      font-family: "SF Mono", monospace;
+    }
+
+    /* ===== STATUS PILL ===== */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      background: var(--mint-soft);
+      color: var(--mint);
+      border: 2px solid rgba(94, 255, 203, 0.4);
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 24px rgba(94, 255, 203, 0.15);
+    }
+
+    .status-pill[data-status="warn"] {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(255, 180, 68, 0.4);
+      box-shadow: 0 0 24px var(--amber-glow);
+    }
+
+    .status-pill[data-status="alert"] {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: rgba(255, 89, 89, 0.5);
+      box-shadow: 0 0 24px var(--red-glow);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 24px var(--red-glow); }
+      50% { box-shadow: 0 0 36px var(--red-glow), 0 0 60px var(--red-glow); }
+    }
+
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 14px currentColor;
+    }
+
+    /* ===== SECTION ===== */
+    .section {
+      padding: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      color: var(--text-dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .section-hint {
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+
+    /* ===== METERS ===== */
+    .meters {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .meter-card {
+      width: 100%;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      color: var(--text);
+      min-height: 110px;
+      border-left-width: 4px;
+      border-left-color: var(--line-strong);
+      transition: transform 0.1s ease, background 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .meter-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0% 50%, var(--mint-soft), transparent 50%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .meter-card:active {
+      transform: scale(0.99);
+      background: var(--bg-2);
+    }
+
+    .meter-card[data-status="normal"] { border-left-color: var(--mint); }
+    .meter-card[data-status="normal"]::before { opacity: 0.4; }
+
+    .meter-card[data-status="warn"] {
+      border-left-color: var(--amber);
+    }
+    .meter-card[data-status="warn"]::before {
+      background: radial-gradient(circle at 0% 50%, var(--amber-soft), transparent 50%);
+      opacity: 0.5;
+    }
+
+    .meter-card[data-status="alert"] {
+      border-left-color: var(--red);
+    }
+    .meter-card[data-status="alert"]::before {
+      background: radial-gradient(circle at 0% 50%, var(--red-soft), transparent 50%);
+      opacity: 0.6;
+    }
+
+    .meter-card[data-stale="medium"] { opacity: 0.7; }
+    .meter-card[data-stale="high"] {
+      opacity: 0.45;
+      border-style: dashed;
+      border-left-style: solid;
+    }
+
+    .meter-icon {
+      font-size: 36px;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--bg-2);
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .meter-body {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .meter-name {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .meter-value {
+      font-family: "SF Mono", "Menlo", monospace;
+      font-size: 22px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .meter-value strong {
+      font-size: 32px;
+      color: var(--mint);
+      font-weight: 800;
+      text-shadow: 0 0 12px var(--mint-glow);
+    }
+
+    .meter-card[data-status="warn"] .meter-value strong {
+      color: var(--amber);
+      text-shadow: 0 0 12px var(--amber-glow);
+    }
+
+    .meter-card[data-status="alert"] .meter-value strong {
+      color: var(--red);
+      text-shadow: 0 0 12px var(--red-glow);
+    }
+
+    .meter-bar {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .meter-bar-cell {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-3);
+      border-radius: 3px;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .meter-bar-cell.filled {
+      background: var(--mint);
+      box-shadow: 0 0 8px var(--mint-glow);
+    }
+
+    .meter-card[data-status="warn"] .meter-bar-cell.filled {
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber-glow);
+    }
+
+    .meter-card[data-status="alert"] .meter-bar-cell.filled {
+      background: var(--red);
+      box-shadow: 0 0 8px var(--red-glow);
+    }
+
+    .meter-comment {
+      font-size: 14px;
+      color: var(--text-dim);
+      margin-top: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meter-meta {
+      font-size: 11px;
+      color: var(--text-faint);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .meter-meta-stale {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .meter-trend {
+      flex-shrink: 0;
+      text-align: right;
+      font-family: "SF Mono", monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-dim);
+      position: relative;
+      z-index: 1;
+    }
+
+    .meter-trend-up { color: var(--amber); }
+    .meter-trend-down { color: var(--mint); }
+
+    .meter-trend-tag {
+      display: block;
+      font-size: 10px;
+      color: var(--text-faint);
+      font-weight: 500;
+      margin-top: 4px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== FOOTER NOTE ===== */
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-faint);
+      padding: 28px 0 16px;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 24px 32px;
+      align-items: center;
+    }
+
+    .footer-actions-label {
+      font-size: 12px;
+      color: var(--text-faint);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .footer-actions-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .footer-btn {
+      flex: 1;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      color: var(--text-dim);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      transition: border-color 0.15s ease, color 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .footer-btn:active {
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    .footer-build {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-faint);
+      letter-spacing: 0.1em;
+      padding: 0 0 16px;
+    }
+
+    /* ===== CONNECT TAB ===== */
+    .connect-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 24px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .connect-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-new {
+      background: var(--mint);
+      color: var(--bg-0);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      min-height: 44px;
+      box-shadow: 0 0 20px var(--mint-glow);
+      transition: transform 0.1s ease;
+    }
+
+    .btn-new:active {
+      transform: scale(0.96);
+    }
+
+    .alerts {
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .alert-card {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 22px;
+      border-left-width: 4px;
+    }
+
+    .alert-card.alert-red { border-left-color: var(--red); }
+    .alert-card.alert-amber { border-left-color: var(--amber); }
+    .alert-card.alert-mint { border-left-color: var(--mint); }
+    .alert-card.alert-pink { border-left-color: var(--pink); }
+    .alert-card.alert-calm { border-left-color: var(--line-strong); }
+    .alert-card.alert-resolved { opacity: 0.45; }
+
+    .alert-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .alert-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.1em;
+    }
+
+    .alert-pill-救護 { background: var(--red-soft); color: var(--red); }
+    .alert-pill-交代希望 { background: var(--amber-soft); color: var(--amber); }
+    .alert-pill-応援可能 { background: rgba(94, 255, 203, 0.12); color: var(--mint); }
+    .alert-pill-見たいアクト { background: rgba(255, 107, 170, 0.12); color: var(--pink); }
+    .alert-pill-連絡 { background: var(--mint-soft); color: var(--mint); }
+    .alert-pill-困りごと { background: var(--amber-soft); color: var(--amber); }
+    .alert-pill-解決 { background: rgba(138, 151, 148, 0.15); color: var(--text-dim); }
+
+    .alert-time {
+      font-family: "SF Mono", monospace;
+      font-size: 12px;
+      color: var(--text-faint);
+      font-variant-numeric: tabular-nums;
+      margin-left: auto;
+    }
+
+    .alert-by {
+      font-size: 11px;
+      color: var(--text-faint);
+    }
+
+    .alert-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .alert-subtitle {
+      font-size: 14px;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .alert-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .alert-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-2);
+      color: var(--text);
+      min-height: 40px;
+      transition: transform 0.1s ease;
+    }
+
+    .alert-btn:active { transform: scale(0.96); }
+
+    .alert-btn-primary {
+      background: var(--mint);
+      color: var(--bg-0);
+      border-color: var(--mint);
+    }
+
+    .alerts-empty {
+      text-align: center;
+      padding: 60px 24px;
+      color: var(--text-faint);
+      font-size: 14px;
+    }
+
+    /* ===== FAQ TAB ===== */
+    .faq-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 24px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-title {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .faq-hint {
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+
+    .faqs {
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-card {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-card[open] { border-color: var(--line-strong); }
+
+    .faq-summary {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      list-style: none;
+      min-height: 64px;
+      user-select: none;
+    }
+
+    .faq-summary::-webkit-details-marker { display: none; }
+    .faq-summary:active { background: var(--bg-2); }
+
+    .faq-icon {
+      font-size: 28px;
+      width: 44px;
+      text-align: center;
+    }
+
+    .faq-q {
+      flex: 1;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .faq-arrow {
+      color: var(--text-dim);
+      font-size: 24px;
+      transition: transform 0.2s ease;
+      font-weight: 300;
+    }
+
+    .faq-card[open] .faq-arrow { transform: rotate(90deg); }
+
+    .faq-content {
+      padding: 0 22px 22px calc(44px + 16px + 22px);
+      font-size: 15px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    /* ===== BOTTOM NAV ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(5, 8, 7, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--line);
+      display: flex;
+      z-index: 10;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .nav-btn {
+      flex: 1;
+      color: var(--text-faint);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 14px 0 10px;
+      position: relative;
+      min-height: 68px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--mint);
+    }
+
+    .nav-btn:active {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .nav-text {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 8px;
+      right: calc(50% - 32px);
+      background: var(--red);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      min-width: 22px;
+      text-align: center;
+      line-height: 1.4;
+      display: none;
+      box-shadow: 0 0 10px var(--red-glow);
+    }
+
+    .nav-badge.show { display: block; }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal.show { display: flex; }
+
+    .modal-card {
+      background: var(--bg-1);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      width: 100%;
+      max-width: 480px;
+      padding: 32px 24px calc(28px + env(safe-area-inset-bottom));
+      border: 1px solid var(--line);
+      border-bottom: none;
+      animation: slide-up 0.3s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes slide-up {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--line-strong);
+      border-radius: 999px;
+      margin: -12px auto 16px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .modal-meter-name {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-dim);
+      margin-bottom: 28px;
+    }
+
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .btn-control {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--bg-2);
+      color: var(--text);
+      border: 2px solid var(--line-strong);
+      font-size: 28px;
+      font-weight: 600;
+      transition: transform 0.1s ease, background 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-control:active {
+      background: var(--bg-3);
+      transform: scale(0.94);
+    }
+
+    .modal-current {
+      font-family: "SF Mono", monospace;
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--mint);
+      font-variant-numeric: tabular-nums;
+      min-width: 110px;
+      text-align: center;
+      line-height: 1;
+      text-shadow: 0 0 18px var(--mint-glow);
+    }
+
+    .modal-input {
+      width: 100%;
+      background: var(--bg-0);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      margin-bottom: 18px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .modal-input:focus { border-color: var(--mint); }
+
+    .modal-textarea {
+      width: 100%;
+      background: var(--bg-0);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      margin-bottom: 18px;
+      outline: none;
+      min-height: 80px;
+      resize: vertical;
+      transition: border-color 0.2s ease;
+    }
+
+    .modal-textarea:focus { border-color: var(--mint); }
+
+    .modal-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .category-btn {
+      padding: 14px 12px;
+      border-radius: 12px;
+      background: var(--bg-2);
+      border: 2px solid var(--line);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-height: 68px;
+      justify-content: center;
+    }
+
+    .category-btn-icon {
+      font-size: 22px;
+    }
+
+    .category-btn[data-active="true"] {
+      border-color: var(--mint);
+      background: var(--mint-soft);
+      color: var(--mint);
+      box-shadow: 0 0 16px var(--mint-glow);
+    }
+
+    .category-btn:active { transform: scale(0.97); }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-cancel,
+    .btn-submit {
+      flex: 1;
+      padding: 18px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      min-height: 56px;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-cancel {
+      background: var(--bg-2);
+      color: var(--text-dim);
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn-submit {
+      background: var(--mint);
+      color: var(--bg-0);
+      border: 1px solid var(--mint);
+      box-shadow: 0 0 18px var(--mint-glow);
+    }
+
+    .btn-cancel:active,
+    .btn-submit:active { transform: scale(0.97); }
+
+    .btn-submit:disabled {
+      opacity: 0.4;
+      box-shadow: none;
+    }
+
+    /* Hide elements but keep them in flow for accessibility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="header-title">
+        <span class="header-name" id="festival-name">FFKT 2026</span>
+        <span class="header-subtitle" id="festival-subtitle">野外フェス・デモ</span>
+      </div>
+      <div class="header-time" id="header-time">--:--</div>
+    </header>
+
+    <main class="app-main">
+      <!-- ============ NOW ============ -->
+      <section class="tab-content active" id="tab-now">
+        <div class="hero">
+          <div class="hero-label">会場にいる人</div>
+          <div class="hero-number">
+            <span id="venue-count">991</span><span class="hero-unit">人</span>
+          </div>
+          <div class="hero-trend">過去 5 分 <strong id="venue-trend">+4 人</strong></div>
+
+          <div class="hero-progress-track">
+            <div class="hero-progress-bar" id="venue-progress" style="width: 66.1%"></div>
+          </div>
+          <div class="hero-meta">
+            <span class="hero-pct" id="venue-pct">66.1%</span>
+            <span id="venue-cap"> / 1,500人</span>
+          </div>
+
+          <div class="status-pill" id="status-pill" data-status="calm">
+            <span class="status-dot"></span>
+            <span id="status-label">ゆとりあり</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <div class="section-title">現場のメーター</div>
+            <div class="section-hint">タップで報告</div>
+          </div>
+          <div class="meters" id="meters-container"></div>
+        </div>
+
+        <div class="footer-actions">
+          <div class="footer-actions-label">これ、どう？</div>
+          <div class="footer-actions-row">
+            <a class="footer-btn" id="share-x" target="_blank" rel="noopener">𝕏 で感想</a>
+            <a class="footer-btn" id="share-mail">✉ メールで</a>
+          </div>
+        </div>
+        <div class="footer-build">FES NOW v0.3 — DEMO</div>
+      </section>
+
+      <!-- ============ 連絡 ============ -->
+      <section class="tab-content" id="tab-connect">
+        <div class="connect-header">
+          <div class="connect-title">連絡</div>
+          <button class="btn-new" id="btn-new-alert">＋ 投稿する</button>
+        </div>
+        <div class="alerts" id="alerts-container"></div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="tab-content" id="tab-faq">
+        <div class="faq-header">
+          <div class="faq-title">FAQ</div>
+          <span class="faq-hint">タップで開く</span>
+        </div>
+        <div class="faqs" id="faqs-container"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="now">
+        <span class="nav-icon">●</span>
+        <span class="nav-text">NOW</span>
+      </button>
+      <button class="nav-btn" data-tab="connect">
+        <span class="nav-icon">📢</span>
+        <span class="nav-text">連絡</span>
+        <span class="nav-badge" id="connect-badge">0</span>
+      </button>
+      <button class="nav-btn" data-tab="faq">
+        <span class="nav-icon">❓</span>
+        <span class="nav-text">FAQ</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 報告モーダル（メーター更新） -->
+  <div class="modal" id="report-modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-handle"></div>
+      <div class="modal-title" id="modal-title">報告</div>
+      <div class="modal-meter-name" id="modal-meter-name"></div>
+      <div class="modal-controls">
+        <button class="btn-control" id="btn-minus" aria-label="減らす">−</button>
+        <div class="modal-current" id="modal-current">0</div>
+        <button class="btn-control" id="btn-plus" aria-label="増やす">＋</button>
+      </div>
+      <input type="text" class="modal-input" id="modal-comment" placeholder="ひとこと（任意）" maxlength="60">
+      <div class="modal-actions">
+        <button class="btn-cancel" id="btn-cancel">キャンセル</button>
+        <button class="btn-submit" id="btn-submit">報告する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新規連絡モーダル -->
+  <div class="modal" id="new-alert-modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-handle"></div>
+      <div class="modal-title">新しい連絡</div>
+      <div class="modal-meter-name">どんな連絡？</div>
+
+      <label class="modal-label">カテゴリ</label>
+      <div class="category-grid" id="category-grid">
+        <button class="category-btn" data-cat="救護" data-color="red">
+          <span class="category-btn-icon">🩹</span>
+          <span>救護</span>
+        </button>
+        <button class="category-btn" data-cat="困りごと" data-color="amber">
+          <span class="category-btn-icon">⚠️</span>
+          <span>困りごと</span>
+        </button>
+        <button class="category-btn" data-cat="交代希望" data-color="amber">
+          <span class="category-btn-icon">🔄</span>
+          <span>交代希望</span>
+        </button>
+        <button class="category-btn" data-cat="応援可能" data-color="mint">
+          <span class="category-btn-icon">🙋</span>
+          <span>応援可能</span>
+        </button>
+        <button class="category-btn" data-cat="見たいアクト" data-color="pink">
+          <span class="category-btn-icon">🎵</span>
+          <span>見たいアクト</span>
+        </button>
+        <button class="category-btn" data-cat="連絡" data-color="mint">
+          <span class="category-btn-icon">💬</span>
+          <span>その他連絡</span>
+        </button>
+      </div>
+
+      <label class="modal-label">タイトル</label>
+      <input type="text" class="modal-input" id="new-title" placeholder="例: ステージA手伝います" maxlength="40">
+
+      <label class="modal-label">詳細（任意）</label>
+      <textarea class="modal-textarea" id="new-subtitle" placeholder="例: 14:00〜15:00 余裕あります" maxlength="120"></textarea>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" id="new-cancel">キャンセル</button>
+        <button class="btn-submit" id="new-submit" disabled>投稿する</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================
+       FES NOW v2 — App Logic
+       ===================================== */
+
+    const DEMO_DATA = {
+      festival: {
+        name: "△ WAVE CAMP",
+        subtitle: "野外キャンプフェス・デモ",
+        capacity: 1800
+      },
+      now: {
+        venueCount: 1247,
+        trend5min: 11
+      },
+      meters: [
+        {
+          id: "parking",
+          name: "駐車場",
+          icon: "🅿️",
+          type: "remaining",
+          value: 78,
+          unit: "台",
+          max: 480,
+          trend1h: -7,
+          comment: "第二駐車場 残 184 台",
+          lastUpdate: "4分前",
+          lastUpdateMin: 4,
+          lastUpdater: "ナガサワ",
+          status: "warn"
+        },
+        {
+          id: "shuttle",
+          name: "シャトル",
+          icon: "🚌",
+          type: "level",
+          value: 4,
+          max: 5,
+          comment: "次便 18:00 / 17時便ほぼ満",
+          lastUpdate: "6分前",
+          lastUpdateMin: 6,
+          lastUpdater: "キムラ",
+          status: "warn"
+        },
+        {
+          id: "stage-a",
+          name: "ステージ A",
+          icon: "🎵",
+          type: "level",
+          value: 3,
+          max: 5,
+          comment: "じわっと混んできてる",
+          lastUpdate: "3分前",
+          lastUpdateMin: 3,
+          lastUpdater: "ヨッシー",
+          status: "normal"
+        },
+        {
+          id: "stage-b",
+          name: "ステージ B",
+          icon: "🎶",
+          type: "level",
+          value: 2,
+          max: 5,
+          comment: "ゆるめ",
+          lastUpdate: "14分前",
+          lastUpdateMin: 14,
+          lastUpdater: "ホシノ",
+          status: "normal"
+        }
+      ],
+      alerts: [
+        {
+          id: "a1",
+          category: "救護",
+          title: "メインフロアで脱水気味の人",
+          subtitle: "近くのスタッフへ声かけ済、水持っていきたい",
+          time: "17:42",
+          status: "in_progress",
+          color: "red",
+          by: "ナガサワ"
+        },
+        {
+          id: "a2",
+          category: "応援可能",
+          title: "18:30-19:30 入れます",
+          subtitle: "ステージ周りでもエントランスでもどっちでもOK",
+          time: "16:08",
+          status: "open",
+          color: "mint",
+          by: "ヨッシー"
+        },
+        {
+          id: "a3",
+          category: "見たいアクト",
+          title: "20:00 のメインアクトだけ抜けたい",
+          subtitle: "20:00-20:45 だけ持ち場に入ってくれる人いますか",
+          time: "15:55",
+          status: "open",
+          color: "pink",
+          by: "キムラ"
+        },
+        {
+          id: "a4",
+          category: "連絡",
+          title: "ステージBのモニター少し上げて",
+          subtitle: "PA担当宛、20:00 のセットから",
+          time: "17:28",
+          status: "open",
+          color: "mint",
+          by: "ホシノ"
+        },
+        {
+          id: "a5",
+          category: "解決",
+          title: "受付の列が落ち着いた",
+          subtitle: "16名待ち → 5名待ち",
+          time: "17:15",
+          status: "resolved",
+          color: "calm",
+          by: "ナガサワ"
+        }
+      ],
+      faq: [
+        {
+          icon: "🎟",
+          title: "リストバンドの色",
+          content: "赤 = スタッフ\n青 = ゲスト\n緑 = 一般"
+        },
+        {
+          icon: "🚌",
+          title: "シャトル時刻表",
+          content: "10:00 / 11:00 / 12:00 / 13:00\n14:00 / 15:00 / 16:00 / 17:00\n最終便 22:00"
+        },
+        {
+          icon: "🅿️",
+          title: "駐車場ルール",
+          content: "第一駐車場 = 一般\n第二駐車場 = スタッフ・関係者\n満車時は誘導員に従ってください"
+        },
+        {
+          icon: "🚭",
+          title: "喫煙所",
+          content: "メインゲート横 / フードエリア奥\nそれ以外は禁煙"
+        },
+        {
+          icon: "🎟",
+          title: "当日券について",
+          content: "売り切れ次第終了\n現金のみ ¥6,000\n再入場不可"
+        },
+        {
+          icon: "🚨",
+          title: "緊急連絡先",
+          content: "オーガナイザー: 080-XXXX-XXXX\n救護: 080-XXXX-XXXX\n警備: 080-XXXX-XXXX"
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "fes-now-v3";
+    const DEMO_VERSION = 3;
+    const STATUS_LABELS = { calm: "ゆとりあり", warn: "注意", alert: "動く時" };
+
+    const STATE = {
+      data: null,
+      currentTab: "now",
+      modal: null,
+      newAlert: { category: null, color: null }
+    };
+
+    // ====== INIT ======
+    function init() {
+      loadData();
+      bindEvents();
+      bindShare();
+      startTimer();
+    }
+
+    function bindShare() {
+      const url = location.href.split("?")[0];
+      const text = "△ WAVE CAMP の現場ボード、こんな感じで作ってみた。フェスのオーガナイザー・スタッフが「今どこが詰まってるか」を1画面で見れるやつ。";
+      const x = document.getElementById("share-x");
+      const m = document.getElementById("share-mail");
+      if (x) x.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+      if (m) m.href = `mailto:yoshidauk@gmail.com?subject=${encodeURIComponent("FES NOW フィードバック")}&body=${encodeURIComponent("感想・改善案・追加してほしい機能などあれば気軽に書いてください。\n\n---\n\n")}`;
+    }
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        STATE.data = saved ? JSON.parse(saved) : structuredClone(DEMO_DATA);
+      } catch (e) {
+        STATE.data = structuredClone(DEMO_DATA);
+      }
+      renderAll();
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE.data));
+      } catch (e) { /* ignore */ }
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderNow();
+      renderConnect();
+      renderFaq();
+      renderBadge();
+    }
+
+    function renderHeader() {
+      document.getElementById("festival-name").textContent = STATE.data.festival.name;
+      document.getElementById("festival-subtitle").textContent = STATE.data.festival.subtitle;
+    }
+
+    // ====== NOW ======
+    function renderNow() {
+      const { now, festival, meters } = STATE.data;
+
+      document.getElementById("venue-count").textContent = now.venueCount.toLocaleString();
+      document.getElementById("venue-trend").textContent =
+        `${now.trend5min >= 0 ? "+" : ""}${now.trend5min} 人`;
+
+      const pct = (now.venueCount / festival.capacity) * 100;
+      document.getElementById("venue-progress").style.width = `${Math.min(100, pct)}%`;
+      document.getElementById("venue-pct").textContent = `${pct.toFixed(1)}%`;
+      document.getElementById("venue-cap").textContent = ` / ${festival.capacity.toLocaleString()}人`;
+
+      const overall = computeOverallStatus();
+      const pill = document.getElementById("status-pill");
+      pill.dataset.status = overall;
+      document.getElementById("status-label").textContent = STATUS_LABELS[overall];
+
+      const container = document.getElementById("meters-container");
+      container.innerHTML = meters.map(renderMeterCard).join("");
+      container.querySelectorAll(".meter-card").forEach(card => {
+        card.addEventListener("click", () => openMeterModal(card.dataset.id));
+      });
+    }
+
+    function renderMeterCard(meter) {
+      const stale = computeStale(meter.lastUpdateMin);
+
+      let valueHtml = "";
+      let barHtml = "";
+
+      if (meter.type === "remaining") {
+        valueHtml = `残 <strong>${meter.value}</strong> ${esc(meter.unit || "")}`;
+      } else if (meter.type === "level") {
+        const cells = Array.from({ length: meter.max }, (_, i) =>
+          `<div class="meter-bar-cell ${i < meter.value ? "filled" : ""}"></div>`
+        ).join("");
+        valueHtml = `<strong>${meter.value}</strong> / ${meter.max}`;
+        barHtml = `<div class="meter-bar">${cells}</div>`;
+      }
+
+      let trendHtml = "";
+      if (meter.trend1h !== undefined && meter.trend1h !== null) {
+        const arrow = meter.trend1h > 0 ? "↑" : meter.trend1h < 0 ? "↓" : "→";
+        const cls = meter.trend1h > 0 ? "meter-trend-up" : meter.trend1h < 0 ? "meter-trend-down" : "";
+        const sign = meter.trend1h > 0 ? "+" : "";
+        trendHtml = `
+          <div class="meter-trend ${cls}">
+            ${sign}${meter.trend1h} ${arrow}
+            <span class="meter-trend-tag">直近1H</span>
+          </div>`;
+      }
+
+      const staleClass = (stale === "medium" || stale === "high") ? "meter-meta-stale" : "";
+      const staleHint = stale === "high" ? " · 更新お願い" : "";
+
+      return `
+        <button class="meter-card" data-id="${esc(meter.id)}" data-status="${esc(meter.status || "normal")}" data-stale="${stale}">
+          <div class="meter-icon">${meter.icon}</div>
+          <div class="meter-body">
+            <div class="meter-name">${esc(meter.name)}</div>
+            <div class="meter-value">${valueHtml}</div>
+            ${barHtml}
+            ${meter.comment ? `<div class="meter-comment">${esc(meter.comment)}</div>` : ""}
+            <div class="meter-meta ${staleClass}">${esc(meter.lastUpdate)} · ${esc(meter.lastUpdater)}${staleHint}</div>
+          </div>
+          ${trendHtml}
+        </button>
+      `;
+    }
+
+    function computeStale(min) {
+      if (min === undefined || min === null) return "fresh";
+      if (min <= 5) return "fresh";
+      if (min <= 30) return "medium";
+      return "high";
+    }
+
+    function computeOverallStatus() {
+      const { meters, alerts } = STATE.data;
+      const openAlerts = alerts.filter(a => a.status !== "resolved").length;
+      const openCritical = alerts.filter(a => a.status !== "resolved" && a.color === "red").length;
+      const hasAlertMeter = meters.some(m => m.status === "alert");
+      const hasWarnMeter = meters.some(m => m.status === "warn");
+
+      if (hasAlertMeter || openCritical >= 1 || openAlerts >= 4) return "alert";
+      if (hasWarnMeter || openAlerts >= 2) return "warn";
+      return "calm";
+    }
+
+    // ====== CONNECT ======
+    function renderConnect() {
+      const { alerts } = STATE.data;
+      const container = document.getElementById("alerts-container");
+
+      if (alerts.length === 0) {
+        container.innerHTML = `<div class="alerts-empty">まだ連絡はありません<br>右上の「投稿する」から書けます</div>`;
+        return;
+      }
+
+      // Sort: open first (red→amber→other), then resolved
+      const sorted = [...alerts].sort((a, b) => {
+        if (a.status === "resolved" && b.status !== "resolved") return 1;
+        if (a.status !== "resolved" && b.status === "resolved") return -1;
+        const order = { red: 0, amber: 1, pink: 2, mint: 3, calm: 4 };
+        return (order[a.color] ?? 9) - (order[b.color] ?? 9);
+      });
+
+      container.innerHTML = sorted.map(renderAlertCard).join("");
+
+      container.querySelectorAll(".alert-btn[data-action]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const card = e.target.closest(".alert-card");
+          handleAlertAction(card.dataset.id, btn.dataset.action);
+        });
+      });
+    }
+
+    function renderAlertCard(alert) {
+      const colorClass = `alert-${alert.color || "amber"}`;
+      const resolvedClass = alert.status === "resolved" ? "alert-resolved" : "";
+
+      let actionsHtml = "";
+      if (alert.status !== "resolved") {
+        if (alert.category === "救護" || alert.category === "困りごと") {
+          actionsHtml = `
+            <div class="alert-actions">
+              <button class="alert-btn ${alert.status === "in_progress" ? "alert-btn-primary" : ""}" data-action="in_progress">${alert.status === "in_progress" ? "対応中" : "対応する"}</button>
+              <button class="alert-btn" data-action="resolve">解決</button>
+            </div>`;
+        } else if (alert.category === "交代希望" || alert.category === "見たいアクト") {
+          actionsHtml = `
+            <div class="alert-actions">
+              <button class="alert-btn alert-btn-primary" data-action="in_progress">入れる</button>
+              <button class="alert-btn" data-action="resolve">解決</button>
+            </div>`;
+        } else if (alert.category === "応援可能") {
+          actionsHtml = `
+            <div class="alert-actions">
+              <button class="alert-btn alert-btn-primary" data-action="in_progress">了解</button>
+              <button class="alert-btn" data-action="resolve">クローズ</button>
+            </div>`;
+        } else {
+          actionsHtml = `
+            <div class="alert-actions">
+              <button class="alert-btn alert-btn-primary" data-action="in_progress">確認</button>
+              <button class="alert-btn" data-action="resolve">解決</button>
+            </div>`;
+        }
+      }
+
+      return `
+        <div class="alert-card ${colorClass} ${resolvedClass}" data-id="${esc(alert.id)}">
+          <div class="alert-head">
+            <span class="alert-pill alert-pill-${esc(alert.category)}">${esc(alert.category)}</span>
+            ${alert.by ? `<span class="alert-by">by ${esc(alert.by)}</span>` : ""}
+            <span class="alert-time">${esc(alert.time)}</span>
+          </div>
+          <div class="alert-title">${esc(alert.title)}</div>
+          ${alert.subtitle ? `<div class="alert-subtitle">${esc(alert.subtitle)}</div>` : ""}
+          ${actionsHtml}
+        </div>
+      `;
+    }
+
+    function handleAlertAction(id, action) {
+      const alert = STATE.data.alerts.find(a => a.id === id);
+      if (!alert) return;
+
+      if (action === "resolve") {
+        alert.status = "resolved";
+        alert.color = "calm";
+        alert.category = "解決";
+      } else if (action === "in_progress") {
+        alert.status = "in_progress";
+      }
+
+      saveData();
+      renderConnect();
+      renderBadge();
+      renderNow();
+    }
+
+    function renderBadge() {
+      const open = STATE.data.alerts.filter(a => a.status !== "resolved").length;
+      const badge = document.getElementById("connect-badge");
+      badge.textContent = open;
+      badge.classList.toggle("show", open > 0);
+    }
+
+    // ====== FAQ ======
+    function renderFaq() {
+      const container = document.getElementById("faqs-container");
+      container.innerHTML = STATE.data.faq.map(item => `
+        <details class="faq-card">
+          <summary class="faq-summary">
+            <span class="faq-icon">${item.icon}</span>
+            <span class="faq-q">${esc(item.title)}</span>
+            <span class="faq-arrow">›</span>
+          </summary>
+          <div class="faq-content">${esc(item.content)}</div>
+        </details>
+      `).join("");
+    }
+
+    // ====== METER MODAL ======
+    function openMeterModal(meterId) {
+      const meter = STATE.data.meters.find(m => m.id === meterId);
+      if (!meter) return;
+
+      STATE.modal = { meterId, value: meter.value };
+      document.getElementById("modal-title").textContent = `${meter.name}の報告`;
+      document.getElementById("modal-meter-name").textContent =
+        meter.type === "remaining"
+          ? `現在 残 ${meter.value} ${meter.unit || ""}`
+          : `現在 ${meter.value} / ${meter.max}`;
+      document.getElementById("modal-current").textContent = meter.value;
+      document.getElementById("modal-comment").value = meter.comment || "";
+      document.getElementById("report-modal").classList.add("show");
+    }
+
+    function closeMeterModal() {
+      STATE.modal = null;
+      document.getElementById("report-modal").classList.remove("show");
+    }
+
+    function adjustMeter(delta) {
+      if (!STATE.modal) return;
+      const meter = STATE.data.meters.find(m => m.id === STATE.modal.meterId);
+      if (!meter) return;
+
+      let newVal = STATE.modal.value + delta;
+      if (meter.type === "level") {
+        newVal = Math.max(0, Math.min(meter.max, newVal));
+      } else {
+        newVal = Math.max(0, newVal);
+      }
+      STATE.modal.value = newVal;
+      document.getElementById("modal-current").textContent = newVal;
+    }
+
+    function submitMeterReport() {
+      if (!STATE.modal) return;
+      const meter = STATE.data.meters.find(m => m.id === STATE.modal.meterId);
+      if (!meter) return;
+
+      meter.value = STATE.modal.value;
+      meter.comment = document.getElementById("modal-comment").value.trim();
+      meter.lastUpdate = "今";
+      meter.lastUpdateMin = 0;
+      meter.lastUpdater = "あなた";
+
+      const ratio = meter.value / meter.max;
+      if (meter.type === "level") {
+        meter.status = ratio >= 0.9 ? "alert" : ratio >= 0.7 ? "warn" : "normal";
+      } else if (meter.type === "remaining") {
+        meter.status = ratio <= 0.1 ? "alert" : ratio <= 0.2 ? "warn" : "normal";
+      }
+
+      saveData();
+      closeMeterModal();
+      renderNow();
+    }
+
+    // ====== NEW ALERT MODAL ======
+    function openNewAlertModal() {
+      STATE.newAlert = { category: null, color: null };
+      document.getElementById("new-title").value = "";
+      document.getElementById("new-subtitle").value = "";
+      document.querySelectorAll(".category-btn").forEach(b => b.dataset.active = "false");
+      document.getElementById("new-submit").disabled = true;
+      document.getElementById("new-alert-modal").classList.add("show");
+    }
+
+    function closeNewAlertModal() {
+      document.getElementById("new-alert-modal").classList.remove("show");
+    }
+
+    function selectCategory(cat, color) {
+      STATE.newAlert = { category: cat, color };
+      document.querySelectorAll(".category-btn").forEach(b => {
+        b.dataset.active = (b.dataset.cat === cat) ? "true" : "false";
+      });
+      validateNewAlert();
+    }
+
+    function validateNewAlert() {
+      const title = document.getElementById("new-title").value.trim();
+      document.getElementById("new-submit").disabled = !(STATE.newAlert.category && title);
+    }
+
+    function submitNewAlert() {
+      const title = document.getElementById("new-title").value.trim();
+      const subtitle = document.getElementById("new-subtitle").value.trim();
+      if (!STATE.newAlert.category || !title) return;
+
+      const now = new Date();
+      const time = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      STATE.data.alerts.unshift({
+        id: `a${Date.now()}`,
+        category: STATE.newAlert.category,
+        title,
+        subtitle,
+        time,
+        status: "open",
+        color: STATE.newAlert.color,
+        by: "あなた"
+      });
+
+      saveData();
+      closeNewAlertModal();
+      switchTab("connect");
+      renderConnect();
+      renderBadge();
+      renderNow();
+    }
+
+    // ====== EVENTS ======
+    function bindEvents() {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById("btn-minus").addEventListener("click", () => adjustMeter(-1));
+      document.getElementById("btn-plus").addEventListener("click", () => adjustMeter(1));
+      document.getElementById("btn-cancel").addEventListener("click", closeMeterModal);
+      document.getElementById("btn-submit").addEventListener("click", submitMeterReport);
+      document.getElementById("report-modal").addEventListener("click", e => {
+        if (e.target.id === "report-modal") closeMeterModal();
+      });
+
+      document.getElementById("btn-new-alert").addEventListener("click", openNewAlertModal);
+      document.getElementById("new-cancel").addEventListener("click", closeNewAlertModal);
+      document.getElementById("new-submit").addEventListener("click", submitNewAlert);
+      document.getElementById("new-alert-modal").addEventListener("click", e => {
+        if (e.target.id === "new-alert-modal") closeNewAlertModal();
+      });
+
+      document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectCategory(btn.dataset.cat, btn.dataset.color));
+      });
+
+      document.getElementById("new-title").addEventListener("input", validateNewAlert);
+    }
+
+    function switchTab(tab) {
+      STATE.currentTab = tab;
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      document.querySelectorAll(".tab-content").forEach(c => {
+        c.classList.toggle("active", c.id === `tab-${tab}`);
+      });
+    }
+
+    // ====== TIMER ======
+    function startTimer() {
+      function update() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        document.getElementById("header-time").textContent = `${hh}:${mm}`;
+      }
+      update();
+      setInterval(update, 30000);
+    }
+
+    // ====== UTILS ======
+    function esc(str) {
+      if (str === undefined || str === null) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    init();
+  </script>
+</body>
+</html>
